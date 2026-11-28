@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64", "wheel", "torch==2.3.*"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lic360"
+version = "0.1.0"
+description = "Inference for End-to-End Optimized 360-degree Image Compression (LIC360)"
+requires-python = ">=3.9,<3.12"
+dependencies = ["torch==2.3.*", "numpy<2", "opencv-python"]
+
+[tool.setuptools]
+packages = ["lic360_operator"]
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu121", marker = "sys_platform == 'linux'" }]

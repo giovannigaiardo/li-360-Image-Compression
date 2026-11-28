@@ -6,3 +6,7 @@ muli.egg-info/
 *.txt
 *.png
 *.egg
+__pycache__/
+*.so
+*.egg-info/
+.venv/
