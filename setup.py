@@ -2,22 +2,16 @@
 import os
 import torch
 
-from setuptools import setup, find_packages
+from setuptools import setup
 from torch.utils.cpp_extension import BuildExtension, CUDAExtension
-			
-cxx_args = ['-std=c++14', '-DOK']
+
+cxx_args = ['-std=c++17', '-O3']  # tested on cuda 12.1 + pytorch 2.3; also builds on cuda 13 / torch 2.9
 nvcc_args = [
 	'-D__CUDA_NO_HALF_OPERATORS__',
-    '-gencode', 'arch=compute_60,code=sm_60',
-    '-gencode', 'arch=compute_61,code=sm_61',
-    '-gencode', 'arch=compute_75,code=sm_75',
-	'-gencode', 'arch=compute_80,code=sm_80',
-	'-gencode', 'arch=compute_86,code=sm_86'
+    '-gencode', 'arch=compute_89,code=sm_89',  # RTX 4090 (Ada, compute cap 8.9); CUDA 13 dropped sm_60/61
 ]
 
 setup(
-    name='lic360',
-    packages=['lic360_operator'],
     ext_modules=[
         CUDAExtension('lic360', [
             './extension/main.cpp',
