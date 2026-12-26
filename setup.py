@@ -9,6 +9,8 @@ cxx_args = [
 ]  # tested on cuda 12.1 + pytorch 2.3; also builds on cuda 13 / torch 2.9
 nvcc_args = [
     "-D__CUDA_NO_HALF_OPERATORS__",
+    "-gencode",
+    "arch=compute_75,code=sm_75",  # RTX 4090 (Ada, compute cap 8.9); CUDA 13 dropped sm_60/61
 ]
 
 setup(
